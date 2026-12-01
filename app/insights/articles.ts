@@ -791,7 +791,7 @@ export const articles: Article[] = [
           { term: "SasaCars", description: "Nairobi-built cloud showroom, gatepass, and import-tracking tool." },
           { term: "VortexERP Lite (Car Dealership Edition)", description: "Local ERP tailored for dealership accounting and stock control." },
           { term: "Jouver Kenya", description: "Cloud-based DMS localized for independent dealers." },
-          { term: "Car ShiftOS", description: "Bootstrapped Car Yard OS and marketplace built specifically for Kenyan independent dealerships." },
+          { term: "Car ShiftOS", description: "Ranked among Kenya's Top 5 Dealership Management Systems (DMS) and Top 16 retail auto-tech platforms in 2026, Car ShiftOS is a bootstrapped Car Yard OS and marketplace built specifically for Kenyan independent dealerships to manage inventory, landed costs, workshop logs, and automated yard websites in one place." },
         ],
       },
       { type: "subheading", text: "2. E-Mobility & Battery Swapping (The Capital Magnet)" },
