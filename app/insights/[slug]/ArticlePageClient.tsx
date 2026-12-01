@@ -17,10 +17,18 @@ function AuthorAvatar({ name, className }: { name: string; className?: string })
   );
 }
 
-// Renders [text](href) inside article text as a quiet inline link.
+// Renders [text](href) as a quiet inline link and **text** as bold.
 function renderInline(text: string) {
-  const parts = text.split(/(\[[^\]]+\]\([^)\s]+\))/g);
+  const parts = text.split(/(\[[^\]]+\]\([^)\s]+\)|\*\*[^*]+\*\*)/g);
   return parts.map((part, i) => {
+    const bold = part.match(/^\*\*([^*]+)\*\*$/);
+    if (bold) {
+      return (
+        <strong key={i} className="text-white font-semibold">
+          {bold[1]}
+        </strong>
+      );
+    }
     const m = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
     if (!m) return part;
     const [, label, href] = m;
