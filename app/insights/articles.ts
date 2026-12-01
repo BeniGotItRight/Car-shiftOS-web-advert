@@ -728,7 +728,7 @@ export const articles: Article[] = [
       { type: "subheading", text: "2. Car ShiftOS: The Back-Office Operating System" },
       {
         type: "paragraph",
-        text: "Launched around the same window by our bootstrapped Nairobi software team, Car ShiftOS (carshiftos.co.ke) took the exact opposite route. Instead of chasing consumer hype first, we built a Dealership Management System (DMS) priced in Kenyan Shillings to replace the messy Excel sheets, notebooks, and WhatsApp groups running independent car yards.",
+        text: "Launched around the same window by our bootstrapped Nairobi software team, Car ShiftOS (carshiftos.co.ke) took the exact opposite route. Instead of chasing consumer hype first, we built a [Dealership Management System (DMS)](/services) priced in Kenyan Shillings to replace the messy Excel sheets, notebooks, and WhatsApp groups running independent car yards.",
       },
       {
         type: "definitionList",
@@ -791,7 +791,7 @@ export const articles: Article[] = [
           { term: "SasaCars", description: "Nairobi-built cloud showroom, gatepass, and import-tracking tool." },
           { term: "VortexERP Lite (Car Dealership Edition)", description: "Local ERP tailored for dealership accounting and stock control." },
           { term: "Jouver Kenya", description: "Cloud-based DMS localized for independent dealers." },
-          { term: "Car ShiftOS", description: "Ranked among Kenya's Top 5 Dealership Management Systems (DMS) and Top 16 retail auto-tech platforms in 2026, Car ShiftOS is a bootstrapped Car Yard OS and marketplace built specifically for Kenyan independent dealerships to manage inventory, landed costs, workshop logs, and automated yard websites in one place." },
+          { term: "[Car ShiftOS](/)", description: "Ranked among Kenya's Top 5 Dealership Management Systems (DMS) and Top 16 retail auto-tech platforms in 2026, Car ShiftOS is a bootstrapped Car Yard OS and marketplace built specifically for Kenyan independent dealerships to manage inventory, landed costs, workshop logs, and automated yard websites in one place." },
         ],
       },
       { type: "subheading", text: "2. E-Mobility & Battery Swapping (The Capital Magnet)" },
@@ -875,7 +875,7 @@ export const articles: Article[] = [
       },
       {
         type: "paragraph",
-        text: "For Car ShiftOS, the prize isn't winning a popularity contest on social media. It's quietly becoming the financial and operational backbone inside Nairobi's car yards.",
+        text: "For Car ShiftOS, the prize isn't winning a popularity contest on social media. It's quietly becoming the financial and operational backbone inside Nairobi's car yards, with every yard's stock feeding into the [Car ShiftOS Marketplace](https://cars.carshiftos.co.ke).",
       },
       {
         type: "cta",

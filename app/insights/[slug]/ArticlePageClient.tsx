@@ -17,6 +17,27 @@ function AuthorAvatar({ name, className }: { name: string; className?: string })
   );
 }
 
+// Renders [text](href) inside article text as a quiet inline link.
+function renderInline(text: string) {
+  const parts = text.split(/(\[[^\]]+\]\([^)\s]+\))/g);
+  return parts.map((part, i) => {
+    const m = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
+    if (!m) return part;
+    const [, label, href] = m;
+    const className =
+      "text-inherit underline decoration-white/20 underline-offset-4 hover:decoration-blue-400 transition-colors";
+    return href.startsWith("/") ? (
+      <Link key={i} href={href} className={className}>
+        {label}
+      </Link>
+    ) : (
+      <a key={i} href={href} className={className}>
+        {label}
+      </a>
+    );
+  });
+}
+
 function formatDate(iso: string) {
   return new Date(iso).toLocaleDateString("en-GB", {
     day: "numeric",
@@ -69,7 +90,7 @@ export default function ArticlePageClient({ article }: { article: Article }) {
                 if (block.type === "paragraph") {
                   return (
                     <p key={i} className="text-lg text-slate-300 font-light leading-relaxed">
-                      {block.text}
+                      {renderInline(block.text)}
                     </p>
                   );
                 }
@@ -112,7 +133,7 @@ export default function ArticlePageClient({ article }: { article: Article }) {
                             {block.ordered ? `${ii + (block.start ?? 1)}.` : "•"}
                           </span>
                           <span>
-                            <strong className="text-white font-semibold">{item.term}:</strong> {item.description}
+                            <strong className="text-white font-semibold">{renderInline(item.term)}:</strong> {renderInline(item.description)}
                           </span>
                         </li>
                       ))}
