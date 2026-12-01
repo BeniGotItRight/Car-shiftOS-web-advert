@@ -94,7 +94,7 @@ export default function ArticlePageClient({ article }: { article: Article }) {
                       {block.items.map((item, ii) => (
                         <li key={ii} className="flex gap-3 text-lg text-slate-300 font-light leading-relaxed">
                           <span className="text-blue-500 font-bold shrink-0">
-                            {block.ordered ? `${ii + 1}.` : "•"}
+                            {block.ordered ? `${ii + (block.start ?? 1)}.` : "•"}
                           </span>
                           <span>{item}</span>
                         </li>
@@ -109,7 +109,7 @@ export default function ArticlePageClient({ article }: { article: Article }) {
                       {block.items.map((item, ii) => (
                         <li key={ii} className="flex gap-3 text-lg text-slate-300 font-light leading-relaxed">
                           <span className="text-blue-500 font-bold shrink-0">
-                            {block.ordered ? `${ii + 1}.` : "•"}
+                            {block.ordered ? `${ii + (block.start ?? 1)}.` : "•"}
                           </span>
                           <span>
                             <strong className="text-white font-semibold">{item.term}:</strong> {item.description}
