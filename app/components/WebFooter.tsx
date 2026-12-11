@@ -140,23 +140,42 @@ export function WebFooter() {
             <span className="text-sm text-slate-400 max-w-sm text-center sm:text-left">
               &copy; {new Date().getFullYear()} Car ShiftOS Platform. All rights reserved.
             </span>
-            <a
-              href="https://www.producthunt.com/products/car-shiftos/reviews/new?utm_source=badge-product_review&utm_medium=badge&utm_campaign=badge-car-shiftos"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Review Car ShiftOS on Product Hunt"
-              className="opacity-50 hover:opacity-100 transition-opacity"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="https://api.producthunt.com/widgets/embed-image/v1/product_review.svg?product_id=1397010&theme=dark"
-                alt="Car ShiftOS - Car Yard & Dealer Management System Kenya | Product Hunt"
-                width={160}
-                height={35}
-                loading="lazy"
-                className="h-[35px] w-[160px]"
-              />
-            </a>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <a
+                href="https://www.startuplist.africa/startups/car-shiftos"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Car ShiftOS on StartupList Africa"
+                className="opacity-50 hover:opacity-100 transition-opacity"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="https://www.startuplist.africa/badges/listed-on-startuplist-africa-light.png"
+                  alt="Listed on StartupList Africa"
+                  width={153}
+                  height={35}
+                  loading="lazy"
+                  className="h-[35px] w-auto rounded-md"
+                />
+              </a>
+              <a
+                href="https://www.producthunt.com/products/car-shiftos/reviews/new?utm_source=badge-product_review&utm_medium=badge&utm_campaign=badge-car-shiftos"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Review Car ShiftOS on Product Hunt"
+                className="opacity-50 hover:opacity-100 transition-opacity"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="https://api.producthunt.com/widgets/embed-image/v1/product_review.svg?product_id=1397010&theme=dark"
+                  alt="Car ShiftOS - Car Yard & Dealer Management System Kenya | Product Hunt"
+                  width={160}
+                  height={35}
+                  loading="lazy"
+                  className="h-[35px] w-[160px]"
+                />
+              </a>
+            </div>
           </div>
         </motion.div>
       </motion.div>
