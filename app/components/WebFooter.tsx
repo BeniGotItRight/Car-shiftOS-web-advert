@@ -138,7 +138,7 @@ export function WebFooter() {
           
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-white/10 pt-8 mt-8">
             <span className="text-sm text-slate-400 max-w-sm text-center sm:text-left">
-              &copy; {new Date().getFullYear()} Car ShiftOS Platform. All rights reserved.
+              &copy; {new Date().getFullYear()} CarShiftOS Digital Enterprises. All rights reserved.
             </span>
             <div className="flex flex-wrap items-center justify-center gap-3">
               <a

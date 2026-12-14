@@ -176,6 +176,7 @@ export default function RootLayout({
                 "publisher": {
                   "@type": "Organization",
                   "name": "Car ShiftOS",
+                  "legalName": "CarShiftOS Digital Enterprises",
                   "alternateName": ["ShiftOS", "ShiftOS Kenya"],
                   "url": "https://carshiftos.co.ke",
                   "logo": "https://carshiftos.co.ke/favicon.png",

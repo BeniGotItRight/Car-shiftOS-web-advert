@@ -883,7 +883,7 @@ export default function CentralLanding() {
             </a>
           </div>
           <p className="text-slate-600 text-[10px] uppercase tracking-[0.2em] font-black">
-            © {new Date().getFullYear()} ShiftOS Technology
+            © {new Date().getFullYear()} CarShiftOS Digital Enterprises
           </p>
         </div>
       </footer>
