@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import { Montserrat, Inter } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
@@ -11,6 +10,7 @@ import { WhatsAppButton } from "./components/public/WhatsAppButton";
 import { StickyBar } from "@/components/StickyBar";
 import { CursorGlow } from "@/components/CursorGlow";
 import { CookieConsentBanner } from "@/components/CookieConsentBanner";
+import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 
 const montserrat = Montserrat({
   subsets: ["latin"],
@@ -114,53 +114,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${montserrat.variable} ${inter.variable} font-sans antialiased bg-background text-foreground selection:bg-slate-500/30`}>
-        {/* Consent Mode default — must run before the GTM script below.
-            Denies analytics/ad storage until CookieConsentBanner records a
-            real choice and pushes a 'consent' 'update' overriding this. */}
-        <Script
-          id="consent-default"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              window.dataLayer.push(['consent', 'default', {
-                'analytics_storage': 'denied',
-                'ad_storage': 'denied',
-                'ad_user_data': 'denied',
-                'ad_personalization': 'denied',
-                'wait_for_update': 500
-              }]);
-            `,
-          }}
-        />
-        {/* Google Tag Manager — site-wide, every page. Google's official
-            snippet: pushes the gtm.start event the container needs to
-            initialize, then creates and inserts the gtm.js script tag
-            itself. A plain gtag()-style push here does nothing for GTM
-            (that command format is for gtag.js installed directly,
-            without GTM) and left data collection never actually starting. */}
-        <Script
-          id="gtm-script"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-              new Date().getTime(),event:'gtm.start'});var f=d.getElementsByTagName(s)[0],
-              j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-              'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-              })(window,document,'script','dataLayer','GTM-P8TCS2LZ');
-            `,
-          }}
-        />
-        <noscript>
-          <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-P8TCS2LZ"
-            height="0"
-            width="0"
-            style={{ display: "none", visibility: "hidden" }}
-            title="Google Tag Manager"
-          />
-        </noscript>
+        <GoogleAnalytics />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

@@ -3,34 +3,9 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, X, ChevronDown, ChevronUp, ArrowRight } from "lucide-react";
+import { CONSENT_STORAGE_KEY as CONSENT_KEY, updateConsent, type ConsentChoice } from "@/lib/analytics";
 
-const CONSENT_KEY = "shiftos-cookie-consent";
 const REOPEN_EVENT = "open-cookie-preferences";
-
-type ConsentChoice = {
-  analytics: boolean;
-  marketing: boolean;
-};
-
-declare global {
-  interface Window {
-    dataLayer?: unknown[][];
-  }
-}
-
-function pushConsent(command: "default" | "update", choice: ConsentChoice) {
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push([
-    "consent",
-    command,
-    {
-      analytics_storage: choice.analytics ? "granted" : "denied",
-      ad_storage: choice.marketing ? "granted" : "denied",
-      ad_user_data: choice.marketing ? "granted" : "denied",
-      ad_personalization: choice.marketing ? "granted" : "denied",
-    },
-  ]);
-}
 
 function readStoredChoice(): ConsentChoice | null {
   try {
@@ -51,7 +26,7 @@ function storeChoice(choice: ConsentChoice) {
     localStorage.setItem(CONSENT_KEY, JSON.stringify({ ...choice, timestamp: Date.now() }));
   } catch {
     // Private browsing / storage disabled — consent still applies for this
-    // session via pushConsent, it just won't be remembered next visit.
+    // session via updateConsent, it just won't be remembered next visit.
   }
 }
 
@@ -117,7 +92,7 @@ export function CookieConsentBanner() {
   useEffect(() => {
     const stored = readStoredChoice();
     if (stored) {
-      pushConsent("update", stored);
+      updateConsent(stored);
     } else {
       setOpen(true);
     }
@@ -132,7 +107,7 @@ export function CookieConsentBanner() {
   }, []);
 
   const choose = (choice: ConsentChoice) => {
-    pushConsent("update", choice);
+    updateConsent(choice);
     storeChoice(choice);
     setOpen(false);
     setExpanded(false);
