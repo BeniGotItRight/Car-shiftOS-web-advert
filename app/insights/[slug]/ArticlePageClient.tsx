@@ -125,7 +125,7 @@ export default function ArticlePageClient({ article }: { article: Article }) {
                           <span className="text-blue-500 font-bold shrink-0">
                             {block.ordered ? `${ii + (block.start ?? 1)}.` : "•"}
                           </span>
-                          <span>{item}</span>
+                          <span>{renderInline(item)}</span>
                         </li>
                       ))}
                     </ListTag>
@@ -172,7 +172,7 @@ export default function ArticlePageClient({ article }: { article: Article }) {
                                   key={ci}
                                   className="px-4 py-3 text-sm text-slate-300 font-light border-b border-white/5 align-top"
                                 >
-                                  {cell}
+                                  {renderInline(cell)}
                                 </td>
                               ))}
                             </tr>

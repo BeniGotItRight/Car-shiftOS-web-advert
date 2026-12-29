@@ -885,6 +885,173 @@ export const articles: Article[] = [
       },
     ],
   },
+  {
+    slug: "2027-kenyan-car-yard-shakeout-walk-ins",
+    title: "The 2027 Kenyan Car Yard Shakeout: Why Half of Nairobi's Showrooms Won't Survive on \"Walk-Ins\" Alone",
+    seoTitle: "2027 Kenyan Car Yard Shakeout: Why Walk-Ins Won't Save You",
+    metaDescription:
+      "Nairobi's car dealership market is splitting in two. Discover why traditional walk-in yards are losing buyers in 2027 and how digital showrooms win.",
+    excerpt:
+      "Kenya's car retail market is splitting into digitally connected dealerships that turn stock in 30 to 45 days and walk-in yards watching cars sit for months. Here's what's driving the 2027 shakeout.",
+    category: "Industry Report",
+    readTime: "6 min read",
+    publishedAt: "2026-12-29",
+    author: { name: "Car ShiftOS", href: "/about" },
+    relatedSlugs: ["manage-a-car-yard-in-kenya", "spreadsheets-vs-dealership-software"],
+    image: {
+      src: "/assets/2027-car-yard-shakeout.webp",
+      alt: "SUVs including a Lexus and Land Cruiser Prado parked under a red tent at a Kenyan car yard",
+    },
+    content: [
+      {
+        type: "paragraph",
+        text: "Drive down Kiambu Road, Ngong Road, Mombasa Road, or Waiyaki Way on a Saturday afternoon, and the inventory looks impressive. Rows of freshly washed Prados, Demios, CX-5s, and Mercedes-Benzes sit gleaming under yard tents, waiting for buyers to pull over.",
+      },
+      {
+        type: "paragraph",
+        text: "For the past decade, that physical presence was enough. Rent a prime plot along a busy Nairobi corridor, park clean stock near the road, hire a few sharp salespeople, and wait for walk-in traffic.",
+      },
+      { type: "paragraph", text: "Heading into 2027, that model is starting to break." },
+      {
+        type: "paragraph",
+        text: "A widening gap is splitting Kenya's automotive retail market into two camps: modern, digitally connected dealerships that turn inventory every 30 to 45 days, and traditional \"walk-in\" yards watching their cars sit for four months while rent and other overheads eat into the margin.",
+      },
+      {
+        type: "paragraph",
+        text: "Here is what is driving that split, and what independent yard owners can change now.",
+      },
+      { type: "heading", text: "1. The Death of the \"Drive-By\" Buyer" },
+      {
+        type: "paragraph",
+        text: "Five years ago, a buyer shopping for a KES 2.5 million SUV spent their weekend physically hopping from yard to yard along Kiambu Road to compare prices and trims.",
+      },
+      { type: "paragraph", text: "Today, that buyer has made 80% of their decision on a phone before leaving home." },
+      {
+        type: "definitionList",
+        items: [
+          {
+            term: "Shortlisting happens on phones",
+            description:
+              "Modern buyers filter by make, year, mileage, and fuel type online, comparing three or four cars side-by-side from their living room or office.",
+          },
+          {
+            term: "Speed wins the viewing",
+            description:
+              "When a buyer sends a WhatsApp enquiry at 8:30 PM on a Tuesday, the dealership that responds within five minutes with verified photos, mileage details, and clear pricing gets the physical visit. The yard waiting for them to \"just pass by on Saturday\" usually loses the sale before it starts.",
+          },
+          {
+            term: "Invisibility is expensive",
+            description:
+              "If your 25 cars are sitting on prime Nairobi real estate, charging you hundreds of thousands of shillings in monthly rent, but cannot be searched, filtered, and compared online in real time, you are paying for foot traffic that keeps shrinking.",
+          },
+        ],
+      },
+      { type: "heading", text: "2. The KRA & Capital Squeeze Has Killed Guesswork Pricing" },
+      { type: "paragraph", text: "Running a car yard in Kenya in 2027 leaves little room for rough estimates." },
+      {
+        type: "paragraph",
+        text: "Between tighter KRA CRSP valuations, shifting import age cutoffs, high commercial borrowing rates, and expensive clearing and CFS charges at Mombasa, the landed cost of every unit is under pressure. You can see how quickly taxes and holding expenses stack up in our breakdown of [why used car prices in Kenya keep rising](https://cars.carshiftos.co.ke/guides/why-used-car-prices-rising-kenya-2026).",
+      },
+      { type: "paragraph", text: "When money costs this much to borrow, pricing by guesswork gets expensive:" },
+      {
+        type: "definitionList",
+        items: [
+          {
+            term: "Underpricing winners",
+            description:
+              "When a dealer doesn't track exact reconditioning, spraying, detailing, and clearing costs per chassis number, they often celebrate a \"fast sale\" without realizing garage bills ate half their net margin.",
+          },
+          {
+            term: "Overpricing slow movers",
+            description:
+              "Holding onto a unit for 120+ days just to protect an arbitrary asking price ties up cash that could have turned over twice in faster-moving stock.",
+          },
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "Top-performing yards no longer manage profit in their heads or on scattered notebooks. They know the exact landed cost, days-in-stock, and break-even floor of every single vehicle on the lot.",
+      },
+      { type: "heading", text: "3. Why Old Yard Habits Are Costing You Leads" },
+      {
+        type: "paragraph",
+        text: "Walk into most struggling yards and you tend to see the same three problems:",
+      },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "**When a salesperson leaves, your customer list walks out with them.** If leads live on personal WhatsApp chats and paper notebooks, every staff turnover resets your sales pipeline to zero.",
+          "**Disconnected inventory:** A car gets sold or reserved on Monday, yet brokers and social media pages are still advertising it on Thursday, wasting everyone's time and frustrating serious buyers.",
+          "**Zero trust signals:** Kenyan buyers have grown cautious about rolled-back odometers, undisclosed accident repairs, and logbook delays. A yard that cannot immediately present clean documentation and transparent vehicle specs loses out to one that can.",
+        ],
+      },
+      {
+        type: "paragraph",
+        text: "For a deeper look at fixing daily yard workflows, read our practical guide on [how to manage a car yard in Kenya](/insights/manage-a-car-yard-in-kenya).",
+      },
+      { type: "heading", text: "4. From \"Car Yard\" to \"Digital Showroom\": How Smart Dealers Are Winning" },
+      {
+        type: "paragraph",
+        text: "You don't need a bigger billboard budget than the large dealerships. You need better systems for running the yard.",
+      },
+      {
+        type: "table",
+        headers: ["", "Traditional Walk-In Yard", "Modern Digital Showroom (2027)"],
+        rows: [
+          ["**Inventory**", "Written in books or static spreadsheets", "Live stock synced automatically to your public website and marketplace"],
+          ["**Leads**", "Scattered across personal salesperson phones", "Captured centrally, assigned to staff, and tracked from enquiry to close"],
+          ["**Workshop**", "Untracked garage receipts and verbal updates", "Digital job cards tied directly to each vehicle's true cost"],
+          ["**Paperwork**", "Manual typing for every sale agreement", "Sale agreements filled in from the vehicle and buyer details already on file"],
+          ["**Buyer Reach**", "Relies on passers-by and costly broker chains", "Calls and WhatsApp messages from buyers who found the car online"],
+        ],
+      },
+      { type: "heading", text: "How Car ShiftOS Helps Independent Yards" },
+      {
+        type: "paragraph",
+        text: "We built Car ShiftOS specifically for Kenyan dealerships that want to run like a large, well-organised showroom, whether they have 10 cars on the lot or 150.",
+      },
+      {
+        type: "paragraph",
+        text: "Instead of stitching together spreadsheets, accounting tools, and separate web developers, Car ShiftOS brings the day-to-day work of your dealership into one system:",
+      },
+      {
+        type: "definitionList",
+        items: [
+          {
+            term: "Live Showroom Sync",
+            description:
+              "Update a price, mark a unit reserved, or upload new arrival photos once, and your private dealership website and your listings on the [Car ShiftOS Marketplace](https://cars.carshiftos.co.ke) update instantly.",
+          },
+          {
+            term: "Centralized Lead & Sales Control",
+            description:
+              "Every buyer enquiry is captured in your hub, assigned to your sales team, and tracked, so your customer records stay with the business when staff leave.",
+          },
+          {
+            term: "Integrated Workshop & Cost Tracking",
+            description:
+              "Log service jobs, spare parts, and reconditioning work against the exact vehicle so you always know your true profit before closing a deal.",
+          },
+          {
+            term: "Sale Paperwork",
+            description: "Generate sale agreements and other dealership documents without retyping the same details every time.",
+          },
+        ],
+      },
+      { type: "heading", text: "Which Side of the 2027 Divide Will Your Yard Be On?" },
+      {
+        type: "paragraph",
+        text: "Kenyan buyers haven't gone anywhere. They just aren't driving down the road hoping to spot your banner anymore. They search, compare, and message the yards that reply quickly with clear, verified information.",
+      },
+      {
+        type: "cta",
+        lead: "Ready to turn your yard into a modern digital showroom?",
+        linkText: "Explore Car ShiftOS & book a demo",
+        href: "/services",
+      },
+    ],
+  },
 ];
 
 export function getArticleBySlug(slug: string): Article | undefined {
