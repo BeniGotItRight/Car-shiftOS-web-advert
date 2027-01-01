@@ -72,7 +72,7 @@ const sections: Section[] = [
   {
     title: "This Website (carshiftos.co.ke)",
     paragraphs: [
-      "This marketing website uses Google Analytics for basic traffic analytics (pages viewed, general location, device type). If you use our contact form, your name, email address, and message are sent to our inbox through Resend, our email delivery provider. We don't keep a separate database of form submissions, and we use your details only to reply to you.",
+      "This marketing website uses Google Analytics for basic traffic analytics (pages viewed, general location, device type) and Microsoft Clarity to understand how visitors use our pages (clicks, scrolling and anonymised session replays, with form inputs masked). If you use our contact form, your name, email address, and message are sent to our inbox through Resend, our email delivery provider. We don't keep a separate database of form submissions, and we use your details only to reply to you.",
     ],
   },
   {

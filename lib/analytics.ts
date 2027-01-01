@@ -19,6 +19,23 @@ function resolveMeasurementId(): string {
 
 export const GA_MEASUREMENT_ID = resolveMeasurementId();
 
+// Microsoft Clarity (heatmaps and session recordings). Override with
+// NEXT_PUBLIC_CLARITY_PROJECT_ID if the Clarity project ever changes.
+const DEFAULT_CLARITY_PROJECT_ID = "101xo9qd7k2";
+const CLARITY_PROJECT_ID_PATTERN = /^[a-z0-9]{6,20}$/;
+
+function resolveClarityProjectId(): string {
+  const fromEnv = process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID?.trim();
+  if (!fromEnv) return DEFAULT_CLARITY_PROJECT_ID;
+  if (CLARITY_PROJECT_ID_PATTERN.test(fromEnv)) return fromEnv;
+  console.error(
+    `[analytics] Ignoring invalid NEXT_PUBLIC_CLARITY_PROJECT_ID "${fromEnv}", using ${DEFAULT_CLARITY_PROJECT_ID}`,
+  );
+  return DEFAULT_CLARITY_PROJECT_ID;
+}
+
+export const CLARITY_PROJECT_ID = resolveClarityProjectId();
+
 // Must match the key CookieConsentBanner writes to localStorage.
 export const CONSENT_STORAGE_KEY = "shiftos-cookie-consent";
 
@@ -31,6 +48,7 @@ declare global {
   interface Window {
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
+    clarity?: (...args: unknown[]) => void;
   }
 }
 
@@ -54,6 +72,33 @@ export function updateConsent(choice: ConsentChoice): void {
     ad_user_data: marketing,
     ad_personalization: marketing,
   });
+  // Clarity's consent API. Its snippet defines window.clarity as a queue, so
+  // this also works before clarity.js has finished loading.
+  window.clarity?.("consentv2", {
+    analytics_Storage: analytics,
+    ad_Storage: marketing,
+  });
+}
+
+// Microsoft's official Clarity snippet, followed by a returning visitor's
+// stored cookie choice so Clarity respects it from the first page.
+export function buildClarityScript(projectId: string): string {
+  return `
+(function(c,l,a,r,i,t,y){
+  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", ${JSON.stringify(projectId)});
+try {
+  var stored = JSON.parse(localStorage.getItem(${JSON.stringify(CONSENT_STORAGE_KEY)}) || 'null');
+  if (stored && typeof stored.analytics === 'boolean' && typeof stored.marketing === 'boolean') {
+    window.clarity('consentv2', {
+      analytics_Storage: stored.analytics ? 'granted' : 'denied',
+      ad_Storage: stored.marketing ? 'granted' : 'denied'
+    });
+  }
+} catch (e) {}
+`;
 }
 
 // Runs in <head> before hydration. Sets consent defaults, immediately applies a
